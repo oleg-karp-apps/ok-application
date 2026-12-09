@@ -3,7 +3,7 @@
 ## Source baseline
 
 Imported from `MyStillio_013_Beta_TEST(2).zip` on 2026-11-17.
-This is version 0.1.3 Beta. Its match to the current Netlify production app has not been verified.
+This is version 0.1.3 Beta. Its match to the older Netlify live app has not been verified.
 The original application files and IndexedDB identifiers are unchanged.
 
 ## Local development
@@ -21,19 +21,26 @@ The development server listens on the local computer only.
 ## Shared workflow
 
 Create a feature branch, push changes, and open a pull request. CI must pass.
-Test the Netlify preview and have the other maintainer review before merging into `main`.
+Test the Cloudflare Pages preview for the branch and have the other maintainer review before merging into `main`.
 Enforce this with GitHub branch rules if the account plan supports it; rules are not configured by these files.
 Use separate accounts with 2FA; never commit credentials, real backups, or user records.
 
-## Netlify setup
+## Hosting (Cloudflare Pages)
 
-First connect this repository to a separate Netlify test site, using `main` and the included `netlify.toml`.
-Enable pull-request Deploy Previews in Netlify. These account settings are not configured by this import.
-Do not reconnect the existing live site until the imported baseline has been tested.
+The repository is connected to the Cloudflare Pages project `ok-application` through Cloudflare's GitHub app.
+Its settings (build command, output folder, production branch) live in the Cloudflare dashboard, not in this repository.
+They should be `npm run build`, output `dist`, production branch `main`.
+
+- Production: every push to `main` is built and published to https://ok-application.pages.dev.
+- Previews: other branches get preview deployments, by default at `https://<branch>.ok-application.pages.dev`.
+- Each commit shows a "Cloudflare Pages" check on GitHub with a link to its deployment.
+
+The older live app is on Netlify, uploaded with Netlify Drop. `netlify.toml` is kept until that site is retired.
+The Netlify address and the Cloudflare address are different browser origins: their data is separate.
 
 Before a production change, export a JSON backup from the current live app.
 Test add/save/reload, backup export/import, offline reload, and data retention across an update.
-Roll back a bad release using a previously successful Netlify deploy or a Git revert.
+Roll back a bad release by rolling back to an earlier deployment in the Cloudflare Pages dashboard, or with a Git revert.
 Code rollback does not roll back user data.
 
 ## Data and future Convex migration
